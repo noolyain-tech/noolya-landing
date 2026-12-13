@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <meta name="description" content="Noolya is coming soon. Thoughtful fabric care, clothing services and creative craftsmanship—all connected by care.">
+  <meta name="description" content="Noolya early access is open. Download the Android app or try it in your browser, and explore our vision for fabric care, clothing and craftsmanship.">
   <meta name="author" content="Uday Damerla">
   <link rel="author" href="https://github.com/udaydamerla">
-  <title>Noolya — Care for every thread</title>
+  <title>Noolya — Early access</title>
   <style>
     :root {
       color-scheme: light;
@@ -47,6 +47,8 @@
     }
 
     .status {
+      color: inherit;
+      text-decoration: none;
       padding: 7px 13px;
       border: 1px solid var(--line);
       border-radius: 100px;
@@ -57,7 +59,7 @@
       white-space: nowrap;
     }
 
-    .hero { max-width: 800px; padding: 100px 0 90px; }
+    .hero { max-width: 800px; padding: 90px 0 75px; }
     .eyebrow {
       margin: 0 0 22px;
       color: var(--gold);
@@ -88,6 +90,7 @@
       display: inline-block;
       padding: 13px 24px;
       border-radius: 5px;
+      border: 1px solid transparent;
       background: var(--ink);
       color: var(--paper);
       font-size: 14px;
@@ -96,7 +99,29 @@
     }
 
     .button:hover { background: #285849; }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .button.secondary:hover { background: #e5eadf; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+    summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+
+    #early-access {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 48px;
+      align-items: start;
+      padding: 48px 0 64px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+    .access-copy p:not(.eyebrow) { color: var(--muted); max-width: 420px; }
+    .access-panel { padding: 30px; background: #edf0e6; border: 1px solid var(--line); border-radius: 10px; }
+    .access-panel > p { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .access-panel .download-meta { margin: 12px 0 22px; font-size: 12px; }
+    .install-help { margin-top: 24px; font-size: 14px; }
+    .install-help summary { cursor: pointer; font-weight: 600; }
+    .install-help p { color: var(--muted); }
+    .access-panel .ios-help { margin: 20px 0 0; font-size: 13px; }
 
     #vision {
       padding: 42px 0 70px;
@@ -162,6 +187,9 @@
       .hero { padding: 70px 0 60px; }
       h1 { letter-spacing: -2px; }
       .intro { font-size: 16px; }
+      #early-access { grid-template-columns: 1fr; gap: 20px; padding: 36px 0 48px; }
+      .access-panel { padding: 24px; }
+      .access-panel .button { width: 100%; text-align: center; }
       .section-heading { display: block; }
       .section-heading p { margin-top: 8px; }
       .cards { grid-template-columns: 1fr; }
@@ -178,7 +206,7 @@
   <div class="wrap">
     <header>
       <a class="wordmark" href="#" aria-label="Noolya home">noolya.</a>
-      <span class="status">Coming soon</span>
+      <a class="status" href="#early-access">Early access open</a>
     </header>
 
     <main>
@@ -186,11 +214,36 @@
         <p class="eyebrow">Every thread has a story</p>
         <h1 id="headline">A little care.<br>A world of <em>possibilities.</em></h1>
         <p class="intro">
-          From refreshing your everyday favourites to creating something
-          uniquely yours. We’re building Noolya around the clothes you love
-          and the people who care for them.
+          Noolya early access is here. Explore laundry, steam ironing, saree
+          rolling and dry cleaning in one place. Try a test booking and help
+          us shape what comes next.
         </p>
-        <a class="button" href="#vision">Explore our vision</a>
+        <div class="actions">
+          <a class="button" href="#early-access">Get early access</a>
+          <a class="button secondary" href="#vision">Explore our vision</a>
+        </div>
+      </section>
+
+      <section id="early-access" aria-labelledby="access-title">
+        <div class="access-copy">
+          <p class="eyebrow">Be part of the first chapter</p>
+          <h2 id="access-title">Get the app.<br>Help shape Noolya.</h2>
+          <p>Explore pickup booking, garment care and order tracking. Your experience will help us make everyday fabric care simpler.</p>
+        </div>
+        <div class="access-panel">
+          <h3>Try Noolya today</h3>
+          <p>This is an early-access test version. Use sample bookings while we refine the experience; regular service bookings are not open yet.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/noolyain-tech/noolya-landing/releases/download/android-early-access-1.2.1/noolya-android-early-access.apk">Download Android APK</a>
+            <a class="button secondary" href="https://noolya-testing.onrender.com">Open web app</a>
+          </div>
+          <p class="download-meta">Android 7.0 or later · 55 MB · v1.2.1</p>
+          <details class="install-help">
+            <summary>Installing on Android</summary>
+            <p>Download the APK and open it on your phone. If Android asks, allow your browser to install this app, then follow the installation prompts.</p>
+          </details>
+          <p class="ios-help">On iPhone or iPad? Open the web app in Safari, then choose Share → Add to Home Screen.</p>
+        </div>
       </section>
 
       <section id="vision" aria-labelledby="vision-title">
@@ -201,7 +254,7 @@
 
         <div class="cards">
           <article class="card">
-            <span class="phase">01 / Our first chapter</span>
+            <span class="phase">01 / Early access</span>
             <h3>Care &amp; refresh</h3>
             <p>
               Laundry, washing, steam ironing, saree rolling, dry cleaning
@@ -229,8 +282,8 @@
         </div>
 
         <p class="note">
-          This is our vision for Noolya. Services will launch in phases;
-          bookings are not open yet.
+          Fabric care is open for early-access testing. Tailoring, clothing
+          and designer services are part of our future plans.
         </p>
       </section>
     </main>
