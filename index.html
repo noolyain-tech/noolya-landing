@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173f35">
+  <meta name="theme-color" content="#174e3c">
   <meta name="description" content="Noolya early access is open. Download the Android app or try it in your browser, and explore our vision for fabric care, clothing and craftsmanship.">
   <meta name="author" content="Uday Damerla">
   <link rel="author" href="https://github.com/udaydamerla">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Noolya — Early access</title>
   <style>
+    @font-face { font-family: Local; src: local('Avenir Next'); }
     :root {
       color-scheme: light;
-      --paper: #f8f6ef;
+      --paper: #f8f7f2;
       --ink: #173f35;
       --muted: #626c61;
       --line: #dcded2;
@@ -28,36 +30,59 @@
       line-height: 1.6;
     }
 
-    .wrap { width: min(1100px, 88%); margin: auto; }
-    header {
+    .wrap { width: min(1184px, calc(100% - 96px)); margin: auto; }
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
+      gap: 24px;
+      height: 96px;
+      max-width: 1280px;
+      margin: auto;
+      padding: 0 48px;
+      color: #213b32;
+      font-family: Local, 'Segoe UI', Arial, sans-serif;
+      line-height: normal;
     }
 
-    .wordmark {
-      font-family: Georgia, serif;
-      font-size: 34px;
-      letter-spacing: -1.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
       text-decoration: none;
       color: inherit;
     }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #174e3c;
+      color: white;
+      flex-shrink: 0;
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-title { display: block; font-size: 24px; font-weight: 700; letter-spacing: -.8px; }
+    .brand-sub { display: block; margin-top: 3px; font-size: 8px; letter-spacing: 1.6px; color: #626d66; white-space: nowrap; }
 
     .status {
-      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      color: #174e3c;
       text-decoration: none;
-      padding: 7px 13px;
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      font-size: 11px;
+      padding: 12px 20px;
+      border: 1px solid #174e3c;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
       white-space: nowrap;
     }
+    .status:hover { background: #e4ecdc; }
+    .topbar a:focus-visible { outline: 3px solid #9e563b; outline-offset: 4px; }
 
     .hero { max-width: 800px; padding: 90px 0 75px; }
     .eyebrow {
@@ -183,7 +208,22 @@
       font-size: 12px;
     }
 
+    @media (max-width: 1279px) {
+      .topbar { padding: 0 32px; }
+      .wrap { width: calc(100% - 64px); }
+    }
+
+    @media (max-width: 960px) {
+      .topbar { gap: 16px; }
+    }
+
     @media (max-width: 700px) {
+      .topbar { height: auto; min-height: 80px; padding: 12px 20px; gap: 8px; }
+      .wrap { width: calc(100% - 40px); }
+      .brand { gap: 8px; }
+      .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+      .brand-title { font-size: 22px; }
+      .brand-sub { font-size: 7px; letter-spacing: 1px; }
       .hero { padding: 70px 0 60px; }
       h1 { letter-spacing: -2px; }
       .intro { font-size: 16px; }
@@ -197,18 +237,29 @@
       footer { flex-direction: column; gap: 4px; }
     }
 
+    @media (max-width: 360px) {
+      .topbar { padding-left: 16px; padding-right: 16px; }
+      .wrap { width: calc(100% - 32px); }
+      .brand-sub { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="wordmark" href="#" aria-label="Noolya home">noolya.</a>
-      <a class="status" href="#early-access">Early access open</a>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Noolya home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18V6l10 12V6" stroke-width="2.4"/></svg>
+      </span>
+      <span><span class="brand-title">Noolya</span><span class="brand-sub">CARE FOR EVERY THREAD</span></span>
+    </a>
+    <a class="status" href="#early-access">Early access open</a>
+  </header>
 
+  <div class="wrap">
     <main>
       <section class="hero" aria-labelledby="headline">
         <p class="eyebrow">Every thread has a story</p>
